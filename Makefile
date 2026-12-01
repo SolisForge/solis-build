@@ -1,5 +1,5 @@
 IMAGE_NAME:=solis-build
-INSTANCE_NAME:=solis-dev
+INSTANCE_NAME?=solis-dev
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
@@ -12,19 +12,21 @@ FORCE ?= 0
 
 help:
 	@echo "Solis development image building script"
-	@echo 
+	@echo
 	@echo "Usage:"
-	@echo "  build: build the image"
-	@echo "    new: initialize the building container"
-	@echo " attach: create a bash terminal inside the docker"
+	@echo "       attach: create a bash terminal inside the docker"
+	@echo "        build: build the image"
+	@echo "        clean: remove solis-build containers"
+	@echo "  clean-image: remove solis-build images"
+	@echo "          new: initialize the building container"
 
 # ===========================================================================================================
 # Commands
 # ===========================================================================================================
 
 # Build the docker image
-build:
-	docker build -t $(IMAGE_NAME) .
+build: clean
+	@docker build -t $(IMAGE_NAME) .
 
 clean: ## Clean existing containers
 	@while read -r container; do \
@@ -36,19 +38,20 @@ clean: ## Clean existing containers
 	done <<< "$$(docker ps -a | grep "$(IMAGE_NAME)" || true )"
 
 clean-image: ## Clean existing image
-	docker image rm "$(IMAGE_NAME)"
+	@docker image rm "$(IMAGE_NAME)"
 
 # Create a new container
 new: .require-build
 	@docker run \
 		-dit \
-		--name solis-dev \
+		--name "$(INSTANCE_NAME)" \
+		--hostname "$(INSTANCE_NAME)" \
 		$(IMAGE_NAME)
-	
+
 # Attach to a container
 attach: .require-instance
 	@docker start solis-dev >/dev/null
-	@docker exec -it solis-dev bash 
+	@docker exec -it solis-dev bash
 
 
 # ===========================================================================================================
@@ -68,4 +71,3 @@ attach: .require-instance
 		echo "No container found, initializing it"; \
 		make new; \
 	fi
-	
