@@ -1,0 +1,57 @@
+#!/usr/bin/python3
+from argparse import ArgumentParser
+from logging import getLogger, INFO, NOTSET, StreamHandler
+from sys import stdout
+
+from solis.app import ACTIONS, ColoredFormatter, common_args, PARSERS
+
+
+# =================================================================================================
+def setup_logging():
+    """
+    Setup logging for this script
+    """
+    console_handler = StreamHandler(stdout)
+    console_handler.level = INFO
+    console_handler.setFormatter(
+        ColoredFormatter("%(asctime)s %(levelname).1s %(name)-10s %(message)s")
+    )
+    getLogger().addHandler(console_handler)
+    getLogger().setLevel(NOTSET)
+
+
+# =================================================================================================
+def set_debug_logging():
+    """
+    Set logging to debug
+    """
+    getLogger().handlers[0].setLevel(NOTSET)
+
+
+# =================================================================================================
+def parse_args():
+    """
+    Parser for the solis builder
+    """
+    parser = ArgumentParser()
+    common_args(parser)
+    sp = parser.add_subparsers(dest="mode", required=True)
+    for action_name, parser_setup in PARSERS.items():
+        action_parser = sp.add_parser(action_name)
+        parser_setup(action_parser)
+        common_args(action_parser)
+
+    return parser.parse_args()
+
+
+# =================================================================================================
+if __name__ == "__main__":
+    setup_logging()
+    args = parse_args()
+
+    if args.debug:
+        set_debug_logging()
+
+    if args.mode not in ACTIONS:
+        raise ValueError(f"Unknown mode {args.mode}")
+    ACTIONS[args.mode](args)

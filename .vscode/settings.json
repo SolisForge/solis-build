@@ -4,8 +4,22 @@
         "**/.svn": true,
         "**/.hg": true,
         "**/.DS_Store": true,
-        "**/Thumbs.db": true
+        "**/Thumbs.db": true,
+        "**/__pycache__": true
     },
-    "hide-files.files": [],
-    "files.trimTrailingWhitespace": true
+    // ------------------------------------------------------------------------
+    // Editor configuration
+    // ------------------------------------------------------------------------
+    "files.trimTrailingWhitespace": true,
+    "editor.rulers": [
+        99
+    ],
+    "editor.formatOnSave": true,
+    // ------------------------------------------------------------------------
+    // Python
+    // ------------------------------------------------------------------------
+    "python.analysis.typeCheckingMode": "strict",
+    "python.analysis.extraPaths": [
+        "./b_scripts"
+    ]
 }
