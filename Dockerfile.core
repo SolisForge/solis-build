@@ -1,1 +1,23 @@
-FROM ghcr.io/solisforge/solis-build:latest
+FROM ghcr.io/solisforge/solis-base:latest
+
+# Setup git required resources
+RUN apt-get -y install openssh-client \
+                            git \
+                            # For solis-lib
+                            libfmt-dev \
+                            zlib1g zlib1g-dev
+
+# Clone core repository
+ARG REPO_HOME=git@github.com:SolisForge
+RUN --mount=type=ssh \
+       mkdir -p -m 0700 ~/.ssh \
+    && ssh-keyscan github.com >> ~/.ssh/known_hosts \
+    && git clone ${REPO_HOME}/solis_cmake.git \
+    && git clone ${REPO_HOME}/solis_lib.git \
+    && git clone ${REPO_HOME}/solismc-io.git \
+    && git clone ${REPO_HOME}/solis_datagen.git \
+    && chown -R ${USERNAME}:${USERNAME} /data/src
+
+
+# Setup custom env
+ENV PROJECT="SOLIS CORE"

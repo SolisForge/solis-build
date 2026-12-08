@@ -21,5 +21,6 @@
     "python.analysis.typeCheckingMode": "strict",
     "python.analysis.extraPaths": [
         "./b_scripts"
-    ]
+    ],
+    "cmake.sourceDirectory": "/mnt/projects/solis-build/b_scripts/test_pkg"
 }
