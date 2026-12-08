@@ -65,8 +65,18 @@ fi
 [[ ! "${images[@]}" =~ $docker_image || -z "$docker_image" ]] && echo "Unknown docker image '$docker_image'" 1>&2 && exit 1
 echo "Publishing image $docker_image"
 
-# Ask for token
-read -r -p "Github Token (Classic)> " token
+# Get token from system keyring if it exists
+if command -v secret-tool &>/dev/null; then
+    token=$(secret-tool lookup service ghcr.io username "$username" 2>/dev/null)
+fi
+
+# Else save it to system keyring
+if [[ -z "$token" ]]; then
+    read -r -p "Github Token (Classic)> " token
+    printf '%s' "$token" | secret-tool store --label="GHCR Docker Token" service ghcr.io username "$username"  2>/dev/null
+fi
+
 
 echo "$token" | docker login ghcr.io -u "$username" --password-stdin
+docker push "$docker_image:latest"
 docker logout ghcr.io

@@ -56,7 +56,7 @@ $(1).clean-image: ## Clean the existing $(1) image
 # $(1) utils
 # =================================================================================================
 $(1).publish: $(1).build
-	@b_scripts/make/publish_image.sh "ghcr.io/solisforge/$$($(1)_IMAGE)" -u "$(GITHUB_USER)"
+	@b_scripts/make/publish_image.sh "$$($(1)_IMAGE)" -u "$(GITHUB_USER)"
 
 
 # =================================================================================================
