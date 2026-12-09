@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 from re import compile
 
-PROJECT_NAME = compile(r"project\(([a-zA-Z_0-9-]+)( .*)?\)")
+PROJECT_NAME = compile(r"project\(([a-zA-Z_0-9-+.]+)( .*)?\)")
 
 
 # =================================================================================================

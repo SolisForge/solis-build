@@ -20,7 +20,7 @@ function update_prompt() {
     fi
 
     # Powerline arrow character (requires a Nerd Font or Powerline font)
-    local sep=$(printf '\xee\x82\xb0')
+    local -r sep=$(printf '\xee\x82\xb0')
 
     # Segment 1: Project
     local seg1="\[\e[1;37;44m\] ${PROJECT:-SOLIS}${project_name:+ | $project_name} "
@@ -54,6 +54,9 @@ function update_prompt() {
         prompt_char="#"
     fi
 
-    PS1="${seg1}${trans1}${seg2}${trans2}${seg3}${git_part}${end}\[\e[0m\]\n${prompt_char} "
+    PS1="${seg1}${trans1}${seg2}${trans2}${seg3}${git_part}\[\e[0m\]\n${prompt_char} "
 }
 PROMPT_COMMAND=update_prompt
+
+# shellcheck source=./share/autocomplete.sh
+source "/usr/share/solis/autocomplete.sh" || true
