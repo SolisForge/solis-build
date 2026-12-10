@@ -11,6 +11,8 @@ $(foreach svc,$(CONTAINERS),$(eval $(call DOCKER_SERVICE_TEMPLATE,$(svc))))
 core.build: .base.require-build
 dev.build: .base.require-build
 
+# Include additional makefiles
+include b_build/Makefile_doc
 
 # =================================================================================================
 # Usage
@@ -20,6 +22,9 @@ help:
 	@echo
 
 	$(call DOCKER_SERVICE_DOC,dev)
+	$(call DOC_HELP)
+
+# Development targets
 	$(call DOCKER_SERVICE_DOC,core)
 	$(call DOCKER_SERVICE_DOC,base)
 

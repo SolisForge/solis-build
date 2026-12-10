@@ -65,24 +65,25 @@ $(1).publish: $(1).build
 .$(1).require-build: ## Target for other target that requires a built image
 	@if [[ -z "$$$$(docker images | grep "$$($(1)_IMAGE)" || true)" ]]; then \
 		echo "No image $$($(1)_IMAGE) found, building it"; \
-		make $(1).build; \
+		make $(1).build --no-print-directory; \
 	fi
 
 .$(1).require-instance: ## Target for other target that requires a existant container instance
 	@if [[ -z "$$$$(docker ps -a | grep "$$($(1)_INSTANCE)" || true)" ]]; then \
 		echo "No container found, initializing it"; \
-		make $(1).new; \
+		make $(1).new --no-print-directory; \
 	fi
 
 endef
 
 # Documentation generation
 define DOCKER_SERVICE_DOC
-	@echo "$(1) image:"
+	@echo "Build $(1) image:"
 	@echo "------------"
 	@echo "        $(1).build: build the '$($(1)_IMAGE_NAME)' image"
 	@echo "        $(1).clean: remove '$($(1)_IMAGE_NAME)' containers"
 	@echo "  $(1).clean-image: remove '$($(1)_IMAGE_NAME)' images"
 	@echo "          $(1).new: initialize the building container"
 	@echo "       $(1).attach: create a bash terminal inside the docker"
+	@echo
 endef

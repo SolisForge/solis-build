@@ -1,0 +1,3 @@
+[submodule "b_docs"]
+	path = b_docs
+	url = git@github.com:SolisForge/solis-build.git

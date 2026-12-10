@@ -1,0 +1,15 @@
+#!/usr/bin/make
+# =================================================================================================
+# Binding document generation in master Makefile
+# =================================================================================================
+DOCUMENTATION_MAKEFILE="./b_docs/Makefile"
+
+# Documentation for targets in this file
+define DOC_HELP
+	@echo -e "\nBuild documentation:"
+	@echo "----------------------"
+	@echo "      doc.build: build the full documentation"
+endef
+
+doc.build: ## Build the documentation
+	@make -f "${DOCUMENTATION_MAKEFILE}" --no-print-directory
