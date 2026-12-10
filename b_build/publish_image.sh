@@ -62,7 +62,7 @@ if [[ -z "$docker_image" ]]; then
     read -r -p "Image to publish> " docker_index
     docker_image="${images[$docker_index]}"
 fi
-[[ ! "${images[@]}" =~ $docker_image || -z "$docker_image" ]] && echo "Unknown docker image '$docker_image'" 1>&2 && exit 1
+[[ ! "${images[*]}" =~ $docker_image || -z "$docker_image" ]] && echo "Unknown docker image '$docker_image'" 1>&2 && exit 1
 echo "Publishing image $docker_image"
 
 # Get token from system keyring if it exists

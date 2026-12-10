@@ -4,7 +4,7 @@ SHELL := /bin/bash
 
 # Define docker images generation functions
 CONTAINERS:=base core dev
-include b_scripts/make/Makefile
+include b_build/Makefile_docker
 $(foreach svc,$(CONTAINERS),$(eval $(call DOCKER_SERVICE_TEMPLATE,$(svc))))
 
 # Define build dependencies to base image

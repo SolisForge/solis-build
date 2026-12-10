@@ -70,5 +70,8 @@ USER root
 ENV CMAKE_GENERATOR=Ninja
 ENV CMAKE_PREFIX_PATH=$INSTALL_DIR
 
+# Labels
+LABEL devcontainer.metadata="[{"remoteUser": "${USERNAME}", "workspaceFolder": "${SRC_DIR}"}]"
+
 ENTRYPOINT ["/usr/share/solis/entrypoint.sh"]
 CMD ["bash"]
